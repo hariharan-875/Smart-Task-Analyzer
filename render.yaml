@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: smart-task-analyzer
+    env: docker
+    plan: free
+    dockerContext: .
+    dockerfilePath: Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: DEBUG
+        value: False
+      - key: SECRET_KEY
+        generateValue: true

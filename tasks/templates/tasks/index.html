@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Smart Task Analyzer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{% static 'tasks/styles.css' %}" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Smart Task Analyzer</h1>
+    </header>
+
+    <main class="layout">
+      <section class="left">
+        <h2>Input Tasks (JSON)</h2>
+        <textarea id="tasksInput" placeholder='[{"title":"Fix bug","due_date":"2025-12-01","estimated_hours":2,"importance":8,"dependencies":[]}]'></textarea>
+
+        <div class="controls">
+          <select id="strategy">
+            <option value="default">Default (importance + urgency)</option>
+            <option value="fastest">Fastest Wins (shortest estimated_hours)</option>
+            <option value="deadline">Deadline Driven (soonest due date)</option>
+          </select>
+          <button id="analyzeBtn">Analyze</button>
+          <button id="suggestBtn">Suggest Top 3</button>
+        </div>
+
+        <div class="help">
+          <h4>Example tasks JSON</h4>
+          <pre id="example">
+[
+  {
+    "title": "Write report",
+    "due_date": "2025-12-05",
+    "estimated_hours": 3,
+    "importance": 7,
+    "dependencies": []
+  },
+  {
+    "title": "Fix critical bug",
+    "due_date": "2025-11-30",
+    "estimated_hours": 1,
+    "importance": 10,
+    "dependencies": []
+  }
+]
+          </pre>
+        </div>
+      </section>
+
+      <section class="right">
+        <h2>Results</h2>
+        <div id="results"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{% static 'tasks/script.js' %}"></script>
+</body>
+</html>
